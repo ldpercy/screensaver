@@ -8,6 +8,7 @@ export class ScreensaverBase {
 	init() {
 		/** @type {HTMLFormElement} */
 		this.form = document.forms['moduleSettings'];
+		document.getElementById('form-moduleSettings').innerHTML = this.getFormHTML();
 	}
 
 	update() {}
@@ -39,6 +40,10 @@ export class ScreensaverBase {
 
 export class FormBase {
 
+	/** @type {HTMLFormElement} */
+	form;
+	/** @type {object} */
+	valid;
 
 	constructor(){
 		//console.log('Screensaver constructor')
@@ -46,15 +51,16 @@ export class FormBase {
 
 	init() {
 		this.form = document.forms['moduleSettings'];
+		const formData = new FormData(this.form);
+		this.valid = Object.fromEntries(formData);
+		console.log(this);
 	}
+
 
 	/** @returns {string} */
 	getFormHTML() {
 		return '';
 	}
-
-
-
 
 
 }/* FormBase */

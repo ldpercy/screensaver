@@ -12,8 +12,11 @@ export class Mote {
 
 	/** @type {CartesianCoordinates} */
 	position = output.randomCartesian();
+
 	// Nil initial velocity.
-	vx = this.vy = 0;
+	/** @type {number} */	vx = 0;
+	/** @type {number} */	vy = 0;
+
 	/** @type {SVGLineElement} */
 	element = null;
 
@@ -33,6 +36,7 @@ export class Mote {
 	 * @param {number} force
 	 */
 	applyForce(position, force) {
+		//console.log('applyForce',arguments);
 		if (position.x > this.position.x) {
 			this.vx += force;
 		} else if (position.x < this.position.x) {
@@ -89,6 +93,8 @@ export class Mote {
 		this.vx += Rand(3) - 1;
 		this.vy += Rand(3) - 1;
 
+		//console.log(this.position);
+
 		// Put an upper limit on velocity.
 		this.capVelocity(form.maxVelocity);
 
@@ -99,10 +105,7 @@ export class Mote {
 		this.position.y += this.vy;
 		this.capPosition();
 
-		// Draw it.
-		if (this.element === null) {
 
-		}
 
 		this.element.setAttributeNS(null, "x1", `${old_x}`);
 		this.element.setAttributeNS(null, "y1", `${old_y}`);

@@ -55,7 +55,7 @@ class SwarmOfMotesForm extends FormBase {
 
 	/**	@returns {number}	*/
 	get maxVelocity() {
-		return parseInt(this.form.maxVelocity.value);
+		return parseInt((this.form.maxVelocity.validity.valid) ? this.form.maxVelocity.value : this.valid.maxVelocity);
 	}
 
 	/**	@param {number} maxVelocity	*/
@@ -66,7 +66,7 @@ class SwarmOfMotesForm extends FormBase {
 
 	/**	@returns {number}	*/
 	get attractionForce() {
-		return parseInt(this.form.attractionForce.value);
+		return parseInt((this.form.attractionForce.validity.valid) ? this.form.attractionForce.value : this.valid.attractionForce);
 	}
 
 	/**	@param {number} attractionForce	*/

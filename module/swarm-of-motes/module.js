@@ -131,6 +131,8 @@ class SwarmOfMotesScreensaver extends ScreensaverBase {
 		result.x = sum_x / this.moteSwarm.length;
 		result.y = sum_y / this.moteSwarm.length;
 
+		//console.log('averageMotePosition',result);
+
 		return result;
 	}
 
