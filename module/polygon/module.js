@@ -183,7 +183,7 @@ class PolygonScreensaver extends ScreensaverBase {
 
 
 
-	getForm() {
+	getFormHTML() {
 		const result = `
 			<label for="input-screensaver-preset"><h3>Preset</h3></label>
 			<select name="preset" id="input-screensaver-preset">

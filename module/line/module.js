@@ -95,7 +95,7 @@ class LineScreensaver extends ScreensaverBase {
 
 
 
-	getForm() {
+	getFormHTML() {
 		const result = `
 			<!--
 			<label for="setting-lineType">type</label>

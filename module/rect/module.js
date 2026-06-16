@@ -79,7 +79,7 @@ class RectScreensaver extends ScreensaverBase {
 
 
 
-	getForm() {
+	getFormHTML() {
 		const result = `
 			<label for="module-elementCount">element count</label>
 			<input id="module-elementCount" type="number" name="elementCount" title="element count" min="1" value="5" max="10"/>

@@ -95,7 +95,7 @@ class ScreensaverApp extends HTMLApp {
 			this.currentModule = await import(moduleUrl);
 			//console.debug(this.currentModule);
 
-			document.getElementById('form-moduleSettings').innerHTML = this.currentModule.instance.getForm();
+			document.getElementById('form-moduleSettings').innerHTML = this.currentModule.instance.getFormHTML();
 
 			this.currentModule.instance.init();
 			this.playState = previousPlayState;

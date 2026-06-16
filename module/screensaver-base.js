@@ -19,7 +19,7 @@ export class ScreensaverBase {
 	}
 
 	/** @returns {string} */
-	getForm() {
+	getFormHTML() {
 		return this.form.html;
 	}
 
@@ -49,9 +49,12 @@ export class FormBase {
 	}
 
 	/** @returns {string} */
-	getForm() {
+	getFormHTML() {
 		return '';
 	}
+
+
+
 
 
 }/* FormBase */

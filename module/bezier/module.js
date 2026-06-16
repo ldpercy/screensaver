@@ -32,7 +32,7 @@ class BezierScreensaver extends ScreensaverBase {
 	}
 
 
-	getForm() {
+	getFormHTML() {
 		return form.html;
 	}
 

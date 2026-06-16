@@ -58,7 +58,7 @@ class SwarmOfMotesScreensaver extends ScreensaverBase {
 		);
 	}
 
-	getForm() {
+	getFormHTML() {
 		return form.html;
 	}
 

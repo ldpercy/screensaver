@@ -48,7 +48,7 @@ class FoldoutScreensaver extends ScreensaverBase {
 		this.update();
 	}
 
-	getForm() {
+	getFormHTML() {
 		return form.html;
 	}
 
