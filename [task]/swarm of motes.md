@@ -36,4 +36,10 @@ Need to figure out a way to prevent invalid changes from propagating.
 * Actually prevent invalid input settings, eg automatically revert to last good val?
 
 
+"Proper" validation is looking to be a bit involved.
+I've started thinkering about stuff like value checking based on input validation properties - min,max,step etc.
+Also wondering if form getters and setters could be made automatically based upon the named elements in the form.
+Which led me to js Proxy and Reflect, which I've not used before.
+There's all sorts of potential.
+
 

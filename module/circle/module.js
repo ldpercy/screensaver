@@ -32,6 +32,7 @@ class CircleScreensaver extends ScreensaverBase {
 
 	init() {
 		//console.log('CircleScreensaver init');
+		super.init();
 		this.element = HTMLApp.buildElementMap(document, this.elementMap);
 		this.update();
 	}
