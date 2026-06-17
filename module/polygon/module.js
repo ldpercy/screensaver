@@ -2,7 +2,7 @@ import { HTMLApp } from "../../[html-common]/module/HTMLApp.js";
 import { ScreensaverBase } from "../screensaver-base.js";
 import * as geometry from "../../app/geometry.module.js";
 
-
+import { form } from './form.js';
 import * as polygonPreset from "./polygon-preset.js";
 
 
@@ -28,22 +28,28 @@ class PolygonScreensaver extends ScreensaverBase {
 
 
 	elementMap = {
-		radius			: 'input-radius',
-		sides			: 'input-sides',
-		pointStep		: 'input-pointStep',
-		startDivision	: 'input-startDivision',
-		copies			: 'input-copies',
-		copyOffset		: 'input-copyOffset',
-		copyPaths		: 'input-copyPaths',
-		coordinates		: 'input-coordinates',
-		decimalPlaces	: 'input-decimalPlaces',
+		// radius			: 'input-radius',
+		// sides			: 'input-sides',
+		// pointStep		: 'input-pointStep',
+		// startDivision	: 'input-startDivision',
+		// copies			: 'input-copies',
+		// copyOffset		: 'input-copyOffset',
+		// copyPaths		: 'input-copyPaths',
+		// coordinates		: 'input-coordinates',
+		// decimalPlaces	: 'input-decimalPlaces',
 	};
 
 
 	init() {
 		this.element = HTMLApp.buildElementMap(document, this.elementMap);
+		super.init();
+		form.init();
 		HTMLApp.addEventListeners(this.eventListeners, this);
 		this.redraw();
+	}
+
+	getFormHTML() {
+		return form.html;
 	}
 
 
@@ -57,14 +63,14 @@ class PolygonScreensaver extends ScreensaverBase {
 		//console.debug('polygon.redraw', this.element);
 
 		const polygonGroup = this.getPolygonPath(
-			this.sides,
-			this.pointStep,
-			this.startDivision,
-			this.radius,
-			this.copies,
-			this.copyOffset,
-			this.copyPaths,
-			this.coordinates,
+			form.sides,
+			form.pointStep,
+			form.startDivision,
+			form.radius,
+			form.copies,
+			form.copyOffset,
+			form.copyPaths,
+			form.coordinates,
 		);
 
 		//console.log(starPath);
@@ -163,15 +169,15 @@ class PolygonScreensaver extends ScreensaverBase {
 
 		const preset  = polygonPreset[presetName];
 
-		//console.log('loadPreset', presetName, preset );
+		console.log('loadPreset', presetName, preset );
 
 		if (preset) {
 			for (let key in preset.polygon) {
-				this[key] = preset.polygon[key];
+				form[key] = preset.polygon[key];
 			}
 
 			for (let key in preset.style) {
-				this[key] = preset.style[key];
+				form[key] = preset.style[key];
 			}
 		}
 
@@ -180,184 +186,15 @@ class PolygonScreensaver extends ScreensaverBase {
 	}
 
 
-
-
-
-	getFormHTML() {
-		const result = `
-			<label for="input-screensaver-preset"><h3>Preset</h3></label>
-			<select name="preset" id="input-screensaver-preset">
-				<!-- <option>-</option> -->
-				<option value="nonagon">nonagon</option>
-				<option value="diPentagram">di-pentagram</option>
-				<option value="diHeptagram" selected>di-heptagram</option>
-				<option value="triHeptadecagram">tri-heptadecagram</option>
-			</select>
-
-			<label for="input-sides">sides</label>
-			<input id="input-sides" type="number" name="sides" title="sides" min="1" value="7"/>
-
-			<label for="input-pointStep">point step</label>
-			<input id="input-pointStep" type="number" name="pointStep" title="pointStep" value="3"/>
-
-			<label for="input-startDivision">start division</label>
-			<input id="input-startDivision" type="number" name="startDivision" title="startDivision" value="1">
-
-			<label for="input-radius">radius</label>
-			<input id="input-radius" type="number" name="radius" title="radius" value="1000" list="datalist-radius"/>
-			<datalist id="datalist-radius">
-				<option>100</option>
-				<option>200</option>
-				<option>500</option>
-				<option>1000</option>
-				<option>1200</option>
-				<option>1500</option>
-				<option>2000</option>
-				<option>5000</option>
-			</datalist>
-
-			<label for="input-copies"><h3>copies</h3></label>
-			<input id="input-copies" type="number" name="copies" title="copies" min="0" value="2" >
-
-			<label for="input-copyOffset">copy offset</label>
-			<input id="input-copyOffset" type="number" name="copyOffset" title="copyOffset" value="2">
-
-			<label for="input-copyPaths">copy paths</label>
-			<select id="input-copyPaths" name="copyPaths" size="2">
-				<option value="combined">combined</option>
-				<option value="separate" selected>separate</option>
-			</select>
-
-			<input type="hidden" id="input-coordinates" name="coordinates" value="absolute">
-			<input type="hidden" id="input-decimalPlaces" name="decimalPlaces" value="0">
-		`;
-		return result;
-	}
-
-
-	/*
-		<label for="input-coordinates"><h3>coordinates</h3></label>
-		<select id="input-coordinates" name="coordinates" size="2">
-			<option value="absolute" selected>absolute</option>
-			<option value="relative">relative</option>
-		</select>
-		<label for="input-decimalPlaces">decimal places</label>
-		<input id="input-decimalPlaces" type="number" name="decimalPlaces" title="sides" min="0" value="0" max="9"/>
-	*/
-
-
-	//
-	//	Polygon setting accessors
-	//
-
-
-	/**	@returns {number}	*/
-	get sides() {
-		return parseInt(this.element.sides.value);
-	}
-
-	/**	@param {number} sides	*/
-	set sides(sides) {
-		this.element.sides.value = Math.round(sides);
-	}
-
-
-	/**	@returns {number}	*/
-	get pointStep() {
-		return parseInt(this.element.pointStep.value);
-	}
-
-	/**	@param {number} pointStep	*/
-	set pointStep(pointStep) {
-		this.element.pointStep.value = Math.round(pointStep);
-	}
-
-
-	/**	@returns {number}	*/
-	get startDivision() {
-		return parseInt(this.element.startDivision.value);
-	}
-
-	/**	@param {number} startDivision	*/
-	set startDivision(startDivision) {
-		this.element.startDivision.value = Math.round(startDivision);
-	}
-
-
-	/**	@returns {number}	*/
-	get radius() {
-		return parseInt(this.element.radius.value);
-	}
-
-	/**	@param {number} radius	*/
-	set radius(radius) {
-		this.element.radius.value = Math.round(radius);
-	}
-
-
-	/**	@returns {number}	*/
-	get copies() {
-		return parseInt(this.element.copies.value);
-	}
-
-	/**	@param {number} copies	*/
-	set copies(copies) {
-		this.element.copies.value = Math.round(copies);
-	}
-
-
-	/**	@returns {number}	*/
-	get copyOffset() {
-		return parseInt(this.element.copyOffset.value);
-	}
-
-	/**	@param {number} copyOffset	*/
-	set copyOffset(copyOffset) {
-		this.element.copyOffset.value = Math.round(copyOffset);
-	}
-
-
-	/**	@returns {string}	*/
-	get copyPaths() {
-		return this.element.copyPaths.value;
-	}
-
-	/**	@param {string} copyPaths	*/
-	set copyPaths(copyPaths) {
-		this.element.copyPaths.value = copyPaths;
-	}
-
-
-	/**	@returns {string}	*/
-	get coordinates() {
-		return this.element.coordinates.value;
-	}
-
-	/**	@param {string} coordinates	*/
-	set coordinates(coordinates) {
-		this.element.coordinates.value = coordinates;
-	}
-
-
-	/** @returns {number}	*/
-	get decimalPlaces() {
-		return parseInt(this.element.decimalPlaces.value);
-	}
-
-	/** @param {number} decimalPlaces	*/
-	set decimalPlaces(decimalPlaces) {
-		this.element.decimalPlaces.value = Math.round(decimalPlaces);
-	}
-
-
 	/** round
 	 * @param {number} number
 	 * @param {number} decimalPlaces
 	 * @return {string}
 	 */
-	round(number, decimalPlaces = this.decimalPlaces) {
+	round(number, decimalPlaces = form.decimalPlaces) {
 		return number.toFixed(decimalPlaces);
 	}
+
 
 
 
