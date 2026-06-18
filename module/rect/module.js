@@ -26,7 +26,7 @@ class RectScreensaver extends ScreensaverBase {
 
 	init() {
 		//console.log('RectScreensaver init');
-		//document.getElementById('screensaver-group').innerHTML = '<rect x="-400" y="-300" width="600" height="500"></rect>';
+		super.init();
 		this.element = HTMLApp.buildElementMap(document, this.elementMap);
 		this.update();
 	}
