@@ -4,6 +4,7 @@
 
 
 .ui-panel {
+	--panel-shadow-light:	var(--accent-colour);
 	--gap: 0.1em;
 	label { margin-top: var(--gap); }
 }
