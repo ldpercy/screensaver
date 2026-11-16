@@ -146,7 +146,7 @@ class PolygonScreensaver extends ScreensaverBase {
 		}// for c
 
 		if (copyPaths === 'combined') {
-			result = `<path d="${path} z" style="--degrees:0"/>`;
+			result = `<path d="${path} z" style="--degrees:0; --sibling-index:1; --sibling-count:1"/>`;
 		}
 
 		return result;
