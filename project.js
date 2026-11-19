@@ -5,7 +5,7 @@ export default {
 	"repository"	: "https://github.com/ldpercy/screensaver/",
 	"version"		: "0.5.0_project-data",
 	"status"		: "early development",
-	"date"			: "2026-11-16",
+	"date"			: "2026-11-20",
 	"tag"			: ["html","css","svg","js","🍦js"],
 	"screenshot"	: [
 		{
