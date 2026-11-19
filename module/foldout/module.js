@@ -85,7 +85,7 @@ class FoldoutScreensaver extends ScreensaverBase {
 
 		}
 
-		this.updateSiblingIndices(ssg);
+		//this.updateSiblingIndices(ssg);
 	}/* update */
 
 

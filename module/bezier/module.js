@@ -62,7 +62,7 @@ class BezierScreensaver extends ScreensaverBase {
 
 		this.updateElement(this.currentIndex);
 
-		this.updateSiblingIndices(ssg);
+		//this.updateSiblingIndices(ssg);
 
 	}/* update */
 
