@@ -13,6 +13,7 @@ Bugs
 Todo
 ----
 
+* `foldout`		still not working as desired
 * `polygon`		fixed the 'combined' path selection, but slow in chrome with even-odd for some reason
 * `app/main`	add beat recorder and or syncer on certain keystrokes
 * `app/main`	add BPM input as alternative to interval ms
@@ -40,6 +41,7 @@ Todo
 * `css/svg`		Movement based on fixed space/grid or the viewport space
 * `module`		html-only screensavers (non-svg), & hybrid html>svg / svg>html
 * `app`			shared/common properties between screensavers
+* Add option to turn on/off the sibling colour divisions
 
 
 
@@ -47,9 +49,6 @@ In progress
 -----------
 
 * `bezier` Have a way to smoothly close cubic bezier curves - see if it can be done for quadratics as well
-* `css` styling group elements with sibling-index() & sibling-count() -
-	* not in ff yet so have added some properties to simulate
-	* Add option to turn on/off the sibling colour divisions
 * Non-black dark background to help some of blend-modes.
 	* Have added this, but still questions about where exactly blend-mode needs to be applied;
 	* also some rendering diffs between ff and chr for these.
@@ -57,7 +56,9 @@ In progress
 
 Done
 ----
-* Update to html-common v0.3 for common app styles
+* `css`				sibling-index() & sibling-count() are baseline now (ff added it a version or two back in Aug i think), so have removed the manual property calcs
+* `html-common`		Update to v0.4 for project data
+* `html-common`		Update to  v0.3 for common app styles
 * color-scheme switching bug in chrome fixed
 * `app` Animations are auto paused when the page loses focus (document.visibilityState / document.visibilityChange)
 * `css` Added pause/running for key-frame animations to the main play pause control

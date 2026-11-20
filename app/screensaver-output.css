@@ -66,8 +66,6 @@
 		fill:	lch(from var(--fill-colour)		l c calc(h + var(--degrees)) / var(--fill-opacity)) ;
 		stroke:	lch(from var(--stroke-colour)	l c calc(h + var(--degrees)) / var(--stroke-opacity)) ;
  		*/
-		/* --sibling-index : sibling-index();
-		--sibling-count : sibling-count(); */
 
 		--deg : calc(360 * sibling-index()  / sibling-count());
 
