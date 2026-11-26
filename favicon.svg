@@ -9,7 +9,7 @@
 
 	<style>
 		rect { mix-blend-mode: exclusion; }
-		.horizontal	{ fill-opacity: 0.42; }
+		.horizontal	{ fill-opacity: 0.4; }
 		.vertical	{ fill-opacity: 1.00; }
 	</style>
 	<g style="clip-path: url(#icon-square);">
