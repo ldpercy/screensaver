@@ -136,7 +136,7 @@ class PolygonScreensaver extends ScreensaverBase {
 			}// for i
 
 			if (copyPaths === 'separate') {
-				result += `<path d="${path} z" style="--degrees:${degrees};--sibling-index:${c+1};--sibling-count:${copies}; "/>`;
+				result += `<path d="${path} z" style="--degrees:${degrees}; "/>`;
 				lastPoint = new geometry.Point(0,0);
 				path = '';
 			}
@@ -146,7 +146,7 @@ class PolygonScreensaver extends ScreensaverBase {
 		}// for c
 
 		if (copyPaths === 'combined') {
-			result = `<path d="${path} z" style="--degrees:0"/>`;
+			result = `<path d="${path} z" style="--degrees:0;"/>`;
 		}
 
 		return result;

@@ -4,6 +4,7 @@
 
 
 .ui-panel {
+	--panel-shadow-light:	var(--accent-colour);
 	--gap: 0.1em;
 	label { margin-top: var(--gap); }
 }
@@ -56,7 +57,7 @@
 #dialog-appInfo {
 	&::backdrop {
 		/* backdrop-filter: blur(1pt) brightness(40%); */
-		background-image:  url(../favicon.svg);
+		background-image:  url(./dialog-backdrop.svg);
 		opacity: 0.6;
 		background-size: 100vh;
 	}

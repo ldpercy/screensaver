@@ -55,8 +55,6 @@ class LineScreensaver extends ScreensaverBase {
 		this.currentIndex = (this.currentIndex + 1) % this.elementCount;
 		this.updateElement(this.currentIndex);
 
-		this.updateSiblingIndices(ssg);
-
 	}/* update */
 
 

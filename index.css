@@ -54,7 +54,7 @@ html {
 	--accent-colour: hsl(from var(--project-colour) h s 85 );
 
 	--default-panel-colour: var(--html-background);
-	--scheme-colour: var(--html-background);
+	--scheme-colour: var(--html-background);		/* bzzzt problem here */
 
 	background-color: var(--html-background);
 	color-scheme: dark;

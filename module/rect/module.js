@@ -50,8 +50,6 @@ class RectScreensaver extends ScreensaverBase {
 
 		this.updateElement(this.currentIndex);
 
-		this.updateSiblingIndices(ssg);
-
 	}/* update */
 
 
