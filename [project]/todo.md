@@ -3,9 +3,10 @@ Task
 
 
 
-Bugs
-----
+Bugs 🐞
+-------
 
+* `css`		[scheme-colour bug](<🐞 - Scheme-colour bug.md>)
 * `css`		info backdrop blur is not working in this app for some reason
 * `firefox` sometimes movements aren't animating in firefox - adding more elements actually sometimes helps, it might discard an animation it can't compute in time???
 
